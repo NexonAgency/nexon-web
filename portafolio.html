@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio | NEXON Digital Marketing</title>
+    <!-- Tailwind CSS por CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Fuentes e Iconos -->
+    <link
+        href="https://fonts.googleapis.com/css?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2d5bff",
+                        "surface": "#111415",
+                        "background": "#111415",
+                        "on-surface": "#eff1f3",
+                        "on-surface-variant": "#c4c5d9"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+        localStorage.setItem('usuarioSesion', correoIngresado);
+localStorage.setItem('fechaIngreso', new Date().toLocaleString());
+window.location.href = 'usuarios.html';
+    </script>
+    <!-- Estilos CSS integrados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('IMG/bg-texture.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .bento-card {
+            background: rgba(25, 28, 29, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(45, 91, 255, 0.4);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body class="text-on-surface min-h-screen bg-background">
+
+    <!-- Encabezado y Navegación -->
+    <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
+            <!-- Logo con ruta local -->
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
+                <span class="text-2xl font-bold text-primary">NEXON</span>
+            </a>
+
+            <!-- Enlaces del Menú -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant hover:text-white transition-colors" href="index.html">Inicio</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors"
+                    href="servicios.html">Servicios</a>
+                <a class="text-primary font-bold border-b-2 border-primary pb-1" href="portafolio.html">Portafolio</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors" href="contacto.html">Contacto</a>
+            </nav>
+
+            <!-- Botón de Inicio de Sesión -->
+            <a id="btnSesionNav" class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+                href="ingreso.html">
+                INICIO DE SESIÓN
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: Portafolio -->
+    <main class="pt-32 pb-20">
+        <!-- Encabezado de la Sección -->
+        <section class="max-w-7xl mx-auto px-6 text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                Nuestro <span class="text-primary">Portafolio de Proyectos</span>
+            </h1>
+            <p class="text-on-surface-variant text-lg max-w-2xl mx-auto">
+                Explora algunos de nuestros casos de éxito más destacados en campañas multimedia, desarrollo digital y
+                posicionamiento de marca.
+            </p>
+        </section>
+
+        <!-- Cuadrícula de Proyectos -->
+        <section class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Proyecto 1 -->
+            <div class="bento-card space-y-4">
+                <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
+                    <img src="IMG/identidad.jpg" alt="Producción Multimedia NEXON" class="w-full h-full object-cover">
+                        alt="Proyecto 1" class="w-full h-full object-cover">
+                </div>
+                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
+                <h3 class="text-2xl font-bold text-white">IDENTIDAD Y DIFERENCIACIÓN</h3>
+                <p class="text-on-surface-variant text-sm">
+                    Construimos identidades visuales que reflejan la esencia de cada marca, ayudándola a diferenciarse, generar reconocimiento 
+                    y proyectar una imagen profesional.
+                </p>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="bento-card space-y-4">
+                <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
+                    <img src="IMG/estrategica.jfif" alt="Producción Multimedia NEXON" class="w-full h-full object-cover">
+                        alt="Proyecto 2" class="w-full h-full object-cover">
+                </div>
+                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
+                <h3 class="text-2xl font-bold text-white">COMUNICACIÓN ESTRATÉGICA</h3>
+                <p class="text-on-surface-variant text-sm">
+                   Transformamos ideas en mensajes visuales y creativos que conectan a las marcas con 
+                   su público, transmitiendo su propósito de forma clara, coherente y atractiva.
+                </p>
+            </div>
+
+            <!-- Proyecto 3: Desarrollo Web y Presencia Digital -->
+            <div class="bento-card space-y-4">
+                <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
+                    <img src="IMG/visual.avif" alt="Marketing y E-commerce NEXON" class="w-full h-full object-cover">
+                        class="w-full h-full object-cover" onerror="this.style.display='none'">
+                </div>
+                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
+                <h3 class="text-2xl font-bold text-white">CONTENIDO E IMPACTO VISUAL</h3>
+                <p class="text-on-surface-variant text-sm">
+                   Producimos contenido gráfico, fotográfico y audiovisual que capta la atención, transmite emociones 
+                   y convierte ideas en experiencias visuales memorables.
+                </p>
+            </div>
+
+            <!-- Proyecto 4: Ingeniería de Datos y Optimización -->
+            <div class="bento-card space-y-4">
+                <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
+                    <img src="IMG/crecimiento.webp" alt="Marketing y E-commerce NEXON" class="w-full h-full object-cover">
+                        class="w-full h-full object-cover" onerror="this.style.display='none'">
+                </div>
+                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
+                <h3 class="text-2xl font-bold text-white">PROYECCIÓN Y CRECIMIENTO DIGITAL</h3>
+                <p class="text-on-surface-variant text-sm">
+                    Impulsamos la presencia digital de nuestros clientes mediante estrategias creativas que 
+                    fortalecen su posicionamiento, visibilidad y relación con sus consumidores.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-black/60 backdrop-blur-2xl border-t border-white/5 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant text-sm">
+            2026 NEXON Digital Marketing. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+
+</html>

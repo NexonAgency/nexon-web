@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicios | NEXON Digital Marketing</title>
+    <!-- Tailwind CSS por CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Fuentes e Iconos -->
+    <link
+        href="https://fonts.googleapis.com/css?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2d5bff",
+                        "surface": "#111415",
+                        "background": "#111415",
+                        "on-surface": "#eff1f3",
+                        "on-surface-variant": "#c4c5d9"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+        localStorage.setItem('usuarioSesion', correoIngresado);
+localStorage.setItem('fechaIngreso', new Date().toLocaleString());
+window.location.href = 'usuarios.html';
+    </script>
+    <!-- Estilos CSS integrados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('IMG/bg-texture.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .bento-card {
+            background: rgba(25, 28, 29, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .bento-card:hover {
+            border-color: rgba(45, 91, 255, 0.4);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body class="text-on-surface min-h-screen bg-background">
+
+    <!-- Encabezado y Navegación -->
+    <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
+            <!-- Logo con ruta local -->
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
+                <span class="text-2xl font-bold text-primary">NEXON</span>
+            </a>
+
+            <!-- Enlaces del Menú -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant hover:text-white transition-colors" href="index.html">Inicio</a>
+                <a class="text-primary font-bold border-b-2 border-primary pb-1" href="servicios.html">Servicios</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors"
+                    href="portafolio.html">Portafolio</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors" href="contacto.html">Contacto</a>
+            </nav>
+
+            <!-- Botón de Inicio de Sesión -->
+            <a class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+                href="ingreso.html">
+                INICIO DE SESIÓN
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal: Servicios -->
+    <main class="pt-32 pb-20">
+        <!-- Encabezado de la Sección -->
+        <section class="max-w-7xl mx-auto px-6 text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                Nuestros <span class="text-primary">Servicios Especializados</span>
+            </h1>
+            <p class="text-on-surface-variant text-lg max-w-2xl mx-auto">
+                Soluciones integrales de marketing digital, desarrollo multimedia y analítica diseñadas para escalar tu
+                negocio al siguiente nivel.
+            </p>
+        </section>
+
+        <!-- Cuadrícula de Servicios (Bento Grid) -->
+        <section class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Servicio 1 -->
+            <div class="bento-card flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="w-14 h-14 bg-primary/20 text-primary rounded-2xl flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl">campaign</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Branding</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Creación de identidades visuales, logos y recursos gráficos para construir marcas auténticas, profesionales y diferenciadas.
+                    </p>
+                </div>
+                <a href="contacto.html"
+                    class="text-primary font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                    Solicitar Servicio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="bento-card flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="w-14 h-14 bg-primary/20 text-primary rounded-2xl flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl">video_settings</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">PRODUCCIÓN AUDIOVISUAL</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">
+                     Producción de fotografía, video y contenido creativo que comunica ideas, genera impacto visual y conecta con las audiencias.
+                    </p>
+                </div>
+                <a href="contacto.html"
+                    class="text-primary font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                    Solicitar Servicio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="bento-card flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="w-14 h-14 bg-primary/20 text-primary rounded-2xl flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl">monitoring</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">GESTIÓN DE MARCA Y PUBLICIDAD</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Desarrollo de estrategias de marca y campañas publicitarias para mejorar la visibilidad, comunicación y posicionamiento de nuestros clientes.
+
+                    </p>
+                </div>
+                <a href="contacto.html"
+                    class="text-primary font-semibold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                    Solicitar Servicio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-black/60 backdrop-blur-2xl border-t border-white/5 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant text-sm">
+            2026 NEXON Digital Marketing. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+
+</html>

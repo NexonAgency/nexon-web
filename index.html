@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio NEXON</title>
+    <!-- Tailwind CSS por CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Fuentes e Iconos -->
+    <link
+        href="https://fonts.googleapis.com/css?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Enlace al archivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2d5bff",
+                        "surface": "#111415",
+                        "background": "#111415",
+                        "on-surface": "#eff1f3",
+                        "on-surface-variant": "#c4c5d9"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="text-on-surface min-h-screen bg-background flex flex-col justify-between">
+
+    <!-- Encabezado y Navegación -->
+    <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
+                <span class="text-2xl font-bold text-primary">NEXON
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-primary font-bold border-b-2 border-primary pb-1" href="index.html">Inicio</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors"
+                    href="servicios.html">Servicios</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors"
+                    href="portafolio.html">Portafolio</a>
+                <a class="text-on-surface-variant hover:text-white transition-colors" href="contacto.html">Contacto</a>
+            </nav>
+            <a class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+                href="ingreso.html">
+                INICIO DE SESIÓN
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="pt-32 pb-20 flex-grow px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <span
+                    class="bg-primary/20 text-primary px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                    Agencia de Marketing Digital
+                </span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                    Impulsamos tu marca hacia el <span class="text-primary">siguiente nivel</span>
+                </h1>
+                <p class="text-on-surface-variant text-base md:text-lg leading-relaxed">
+                    Creamos estrategias digitales innovadoras, diseño web de alto impacto y gestión de campañas
+                    optimizadas para maximizar tus resultados.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="servicios.html"
+                        class="bg-primary text-white font-bold px-8 py-4 rounded-xl hover:bg-primary/90 transition-all shadow-lg shadow-primary/30">
+                        VER SERVICIOS
+                    </a>
+                    <a href="contacto.html"
+                        class="bg-white/10 text-white font-bold px-8 py-4 rounded-xl hover:bg-white/20 transition-all">
+                        CONTÁCTANOS
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-5 bento-card text-center space-y-4">
+                <span class="material-symbols-outlined text-6xl text-primary">trending_up</span>
+                <h3 class="text-2xl font-bold text-white">Resultados Comprobados</h3>
+                <p class="text-on-surface-variant text-sm">
+                    Aumentamos el tráfico y las conversiones de nuestros clientes mediante analítica avanzada y
+                    creatividad publicitaria.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-black/60 backdrop-blur-2xl border-t border-white/5 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant text-sm">
+            2026 NEXON. Todos los derechos reservados.
+        </div>
+    </footer>
+    <script>
+        localStorage.setItem('usuarioSesion', correoIngresado);
+localStorage.setItem('fechaIngreso', new Date().toLocaleString());
+window.location.href = 'usuarios.html';
+        document.addEventListener('DOMContentLoaded', function () {
+            // Obtener el usuario guardado en la sesión
+            const usuarioGuardado = sessionStorage.getItem('usuarioSesion');
+            const btnSesion = document.getElementById('btnSesionNav');
+
+            if (usuarioGuardado && btnSesion) {
+                // Si hay sesión activa, cambiar el botón a Mi Panel / Usuario
+                btnSesion.innerText = "MI PANEL";
+                btnSesion.href = "usuarios.html";
+                btnSesion.classList.remove('bg-primary');
+                btnSesion.classList.add('bg-emerald-600', 'hover:bg-emerald-500'); // Cambia a verde para indicar sesión activa
+ }});
+    </script>
+</body>
+
+</html>

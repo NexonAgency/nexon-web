@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="scroll-smooth dark" lang="es">
+
+<head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Iniciar Sesión | NEXON Digital Marketing</title>
+        <!-- Tailwind CSS por CDN -->
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <!-- Fuentes e Iconos -->
+        <link href="https://fonts.googleapis.com/css?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+                rel="stylesheet" />
+
+        <script id="tailwind-config">
+                tailwind.config = {
+                        darkMode: "class",
+                        theme: {
+                                extend: {
+                                        colors: {
+                                                "primary": "#2d5bff",
+                                                "surface": "#111415",
+                                                "background": "#111415",
+                                                "on-surface": "#eff1f3",
+                                                "on-surface-variant": "#c4c5d9"
+                                        },
+                                        fontFamily: {
+                                                "body-lg": ["Inter"],
+                                                "display-lg": ["Plus Jakarta Sans"]
+                                        }
+                                }
+                        }
+                }
+        </script>
+        <!-- Estilos CSS integrados -->
+        <style>
+                body {
+                        font-family: 'Inter', sans-serif;
+                        background-image: url('IMG/bg-texture.jpg');
+                        background-attachment: fixed;
+                        background-size: cover;
+                        background-position: center;
+                }
+
+                h1,
+                h2,
+                h3 {
+                        font-family: 'Plus Jakarta Sans', sans-serif;
+                }
+
+                .bento-card {
+                        background: rgba(25, 28, 29, 0.75);
+                        backdrop-filter: blur(12px);
+                        border: 1px solid rgba(255, 255, 255, 0.08);
+                        border-radius: 24px;
+                        padding: 32px;
+                }
+
+                .glass-input {
+                        background: rgba(255, 255, 255, 0.05);
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        color: #eff1f3;
+                }
+
+                .glass-input:focus {
+                        background: rgba(255, 255, 255, 0.1);
+                        border-color: #2d5bff;
+                        outline: none;
+                }
+        </style>
+</head>
+
+<body class="text-on-surface min-h-screen bg-background flex flex-col justify-between">
+
+        <!-- Encabezado y Navegación -->
+        <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
+                <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
+                        <a href="index.html" class="flex items-center gap-3">
+                                <img src="IMG/logo.png" alt="Logo NEXON" class="h-10 w-auto"
+                                        onerror="this.style.display='none'">
+                                <span class="text-2xl font-bold text-primary">NEXON</span>
+                        </a>
+                        <nav class="hidden md:flex items-center gap-8">
+                                <a class="text-on-surface-variant hover:text-white transition-colors"
+                                        href="index.html">Inicio</a>
+                                <a class="text-on-surface-variant hover:text-white transition-colors"
+                                        href="servicios.html">Servicios</a>
+                                <a class="text-on-surface-variant hover:text-white transition-colors"
+                                        href="portafolio.html">Portafolio</a>
+                                <a class="text-on-surface-variant hover:text-white transition-colors"
+                                        href="contacto.html">Contacto</a>
+                        </nav>
+                        <a class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+                                href="ingreso.html">
+                                INICIO DE SESIÓN
+                        </a>
+                </div>
+        </header>
+        <!-- Contenido Principal: Formulario de Ingreso -->
+        <main class="pt-32 pb-16 flex-grow flex items-center justify-center relative z-10 px-6">
+                <div class="bento-card max-w-md w-full shadow-2xl">
+                        <!-- Encabezado del Formulario -->
+                        <div class="text-center mb-8">
+                                <img src="IMG/logo.png" alt="Logo Agencia" class="h-14 mx-auto mb-3"
+                                        onerror="this.style.display='none'">
+                                <h1 class="text-3xl font-bold text-white mb-2">Bienvenido</h1>
+                                <p class="text-on-surface-variant text-sm">Ingresa tus credenciales para acceder al
+                                        sistema.</p>
+                        </div>
+
+                        <!-- Formulario -->
+                        <form id="loginForm" class="space-y-5" onsubmit="validarIngreso(event)">
+                                <!-- Correo Electrónico -->
+                                <div class="space-y-1">
+                                        <label class="block text-sm font-semibold text-on-surface-variant"
+                                                for="correo">Correo Electrónico</label>
+                                        <input class="w-full glass-input rounded-xl p-3.5 transition-all" id="correo"
+                                                required type="email" placeholder="ejemplo@agencia.com">
+                                </div>
+
+                                <!-- Contraseña -->
+                                <div class="space-y-1">
+                                        <label class="block text-sm font-semibold text-on-surface-variant"
+                                                for="password">Contraseña</label>
+                                        <input class="w-full glass-input rounded-xl p-3.5 transition-all" id="password"
+                                                required type="password" placeholder="••••••••">
+                                </div>
+
+                                <!-- Cálculo Matemático Aleatorio (Captcha) -->
+                                <div class="space-y-1">
+                                        <label class="block text-sm font-semibold text-on-surface-variant"
+                                                for="captchaRespuesta">
+                                                Verificación: <span id="captchaPregunta"
+                                                        class="text-primary font-bold"></span>
+                                        </label>
+                                        <input class="w-full glass-input rounded-xl p-3.5 transition-all"
+                                                id="captchaRespuesta" required type="number" placeholder="Resultado">
+                                </div>
+
+                                <!-- Enlace Olvidaste tu contraseña -->
+                                <div class="text-right">
+                                        <a href="contacto.html"
+                                                class="text-xs text-primary hover:underline transition-all">¿Olvidaste
+                                                tu contraseña?</a>
+                                </div>
+
+                                <!-- Botones de Acción -->
+                                <div class="pt-2 flex gap-4">
+                                        <a href="index.html"
+                                                class="w-1/2 bg-white/10 text-white font-bold py-3.5 rounded-xl hover:bg-white/20 transition-all text-center flex items-center justify-center">
+                                                REGRESAR
+                                        </a>
+                                        <button type="submit"
+                                                class="w-1/2 bg-primary text-white font-bold py-3.5 rounded-xl hover:bg-primary/90 transition-all shadow-lg shadow-primary/30">
+                                                INGRESAR
+                                        </button>
+                                </div>
+                        </form>
+                </div>
+        </main>
+
+        <!-- Modal de Error Personalizado -->
+        <div id="modalError"
+                class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
+                <div class="bento-card max-w-sm w-full text-center space-y-6 border border-red-500/30">
+                        <div
+                                class="w-16 h-16 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center mx-auto">
+                                <span class="material-symbols-outlined text-4xl">error</span>
+                        </div>
+                        <div>
+                                <h3 class="text-xl font-bold text-white mb-2">Error de Autenticación</h3>
+                                <p id="modalMensaje" class="text-sm text-on-surface-variant">Los datos ingresados o el
+                                        cálculo son incorrectos.</p>
+                        </div>
+                        <!-- Botones del Modal exigidos por el requerimiento -->
+                        <div class="flex flex-col gap-2.5">
+                                <button onclick="cerrarModal()"
+                                        class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-primary/90 transition-all">
+                                        INTENTAR NUEVAMENTE
+                                </button>
+                                <a href="index.html"
+                                        class="w-full bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all text-center block">
+                                        CANCELAR
+                                </a>
+                                <a href="contacto.html"
+                                        class="w-full border border-primary/50 text-primary font-semibold py-3 rounded-xl hover:bg-primary/10 transition-all text-center block">
+                                        AYUDA
+                                </a>
+                        </div>
+                </div>
+        </div>
+        <!-- Pie de página -->
+        <footer class="bg-black/60 backdrop-blur-2xl border-t border-white/5 py-8 relative z-10">
+                <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant text-sm">
+                        2026 NEXON Digital Marketing. Todos los derechos reservados.
+                </div>
+        </footer>
+
+        <!-- Lógica JavaScript Integrada Corregida -->
+        <script>
+                
+                // 1. Usuarios permitidos hardcoded
+                const usuariosPermitidos = [
+                        { correo: "admin@agencia.com", pass: "123456" },
+                        { correo: "usuario@agencia.com", pass: "admin2026" }
+                ];
+
+                let num1 = 0;
+                let num2 = 0;
+                let resultadoCaptcha = 0;
+
+                // Generar captcha aleatorio al cargar
+                function generarCaptcha() {
+                        num1 = Math.floor(Math.random() * 10) + 1;
+                        num2 = Math.floor(Math.random() * 10) + 1;
+                        resultadoCaptcha = num1 + num2;
+                        document.getElementById('captchaPregunta').innerText = `${num1} + ${num2} = ?`;
+                }
+
+                document.addEventListener('DOMContentLoaded', generarCaptcha);
+
+                // Validar el formulario de inicio de sesión de forma segura
+                function validarIngreso(event) {
+                        event.preventDefault(); // Evita que la página recargue o falle
+
+                        const correoInput = document.getElementById('correo').value.trim().toLowerCase();
+                        const passInput = document.getElementById('password').value.trim();
+                        const captchaInput = parseInt(document.getElementById('captchaRespuesta').value);
+
+                        // Validar Captcha
+                        if (captchaInput !== resultadoCaptcha) {
+                                mostrarModal("El resultado del cálculo matemático es incorrecto.");
+                                return;
+                        }
+
+                        // Validar Credenciales contra la matriz local
+                        const usuarioValido = usuariosPermitidos.find(
+                                u => u.correo.toLowerCase() === correoInput && u.pass === passInput
+                        );
+
+                        if (usuarioValido) {
+                                // Guardar en sessionStorage de forma segura
+                                sessionStorage.setItem('usuarioSesion', usuarioValido.correo);
+                                sessionStorage.setItem('fechaingreso', new Date().toLocaleString('es-ES'));
+                                localStorage.setItem('usuarioSesion', correoIngresado);
+localStorage.setItem('fechaIngreso', new Date().toLocaleString());
+window.location.href = 'usuarios.html';
+                                // Redirigir al panel de usuarios local
+                                window.location.href = "usuarios.html";
+                        } else {
+                                mostrarModal("El correo electrónico o la contraseña ingresados son incorrectos.");
+                        }
+                }
+
+                // Control del Modal
+                function mostrarModal(mensaje) {
+                        document.getElementById('modalMensaje').innerText = mensaje;
+                        document.getElementById('modalError').classList.remove('hidden');
+                }
+
+                function cerrarModal() {
+                        document.getElementById('modalError').classList.add('hidden');
+                        generarCaptcha();
+                        document.getElementById('captchaRespuesta').value = "";
+                }
+        </script>
+</body>
+
+</html>
