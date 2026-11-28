@@ -33,9 +33,6 @@
                 }
             }
         }
-        localStorage.setItem('usuarioSesion', correoIngresado);
-localStorage.setItem('fechaIngreso', new Date().toLocaleString());
-window.location.href = 'usuarios.html';
     </script>
     <!-- Estilos CSS integrados -->
     <style>
@@ -69,14 +66,14 @@ window.location.href = 'usuarios.html';
     </style>
 </head>
 
-<body class="text-on-surface min-h-screen bg-background">
+<body class="text-on-surface min-h-screen bg-background flex flex-col justify-between">
 
     <!-- Encabezado y Navegación -->
     <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
             <!-- Logo con ruta local -->
             <a href="index.html" class="flex items-center gap-3">
-                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
+                <img src="IMG/logo.png" alt="Logo NEXON" class="h-10 w-auto" onerror="this.style.display='none'">
                 <span class="text-2xl font-bold text-primary">NEXON</span>
             </a>
 
@@ -90,7 +87,8 @@ window.location.href = 'usuarios.html';
             </nav>
 
             <!-- Botón de Inicio de Sesión -->
-            <a id="btnSesionNav" class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+            <a id="btnSesionNav"
+                class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
                 href="ingreso.html">
                 INICIO DE SESIÓN
             </a>
@@ -98,7 +96,7 @@ window.location.href = 'usuarios.html';
     </header>
 
     <!-- Contenido Principal: Portafolio -->
-    <main class="pt-32 pb-20">
+    <main class="pt-32 pb-20 flex-grow">
         <!-- Encabezado de la Sección -->
         <section class="max-w-7xl mx-auto px-6 text-center mb-16">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -115,56 +113,52 @@ window.location.href = 'usuarios.html';
             <!-- Proyecto 1 -->
             <div class="bento-card space-y-4">
                 <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
-                    <img src="IMG/identidad.jpg" alt="Producción Multimedia NEXON" class="w-full h-full object-cover">
-                        alt="Proyecto 1" class="w-full h-full object-cover">
+                    <img src="IMG/identidad.jpg" alt="Identidad y Diferenciación NEXON"
+                        class="w-full h-full object-cover" onerror="this.style.display='none'">
                 </div>
-                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
                 <h3 class="text-2xl font-bold text-white">IDENTIDAD Y DIFERENCIACIÓN</h3>
                 <p class="text-on-surface-variant text-sm">
-                    Construimos identidades visuales que reflejan la esencia de cada marca, ayudándola a diferenciarse, generar reconocimiento 
-                    y proyectar una imagen profesional.
+                    Construimos identidades visuales que reflejan la esencia de cada marca, ayudándola a diferenciarse,
+                    generar reconocimiento y proyectar una imagen profesional.
                 </p>
             </div>
 
             <!-- Proyecto 2 -->
             <div class="bento-card space-y-4">
                 <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
-                    <img src="IMG/estrategica.jfif" alt="Producción Multimedia NEXON" class="w-full h-full object-cover">
-                        alt="Proyecto 2" class="w-full h-full object-cover">
+                    <img src="IMG/estrategica.jfif" alt="Comunicación Estratégica NEXON"
+                        class="w-full h-full object-cover" onerror="this.style.display='none'">
                 </div>
-                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
                 <h3 class="text-2xl font-bold text-white">COMUNICACIÓN ESTRATÉGICA</h3>
                 <p class="text-on-surface-variant text-sm">
-                   Transformamos ideas en mensajes visuales y creativos que conectan a las marcas con 
-                   su público, transmitiendo su propósito de forma clara, coherente y atractiva.
+                    Transformamos ideas en mensajes visuales y creativos que conectan a las marcas con su público,
+                    transmitiendo su propósito de forma clara, coherente y atractiva.
                 </p>
             </div>
 
-            <!-- Proyecto 3: Desarrollo Web y Presencia Digital -->
+            <!-- Proyecto 3 -->
             <div class="bento-card space-y-4">
                 <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
-                    <img src="IMG/visual.avif" alt="Marketing y E-commerce NEXON" class="w-full h-full object-cover">
+                    <img src="IMG/visual.avif" alt="Contenido e Impacto Visual NEXON"
                         class="w-full h-full object-cover" onerror="this.style.display='none'">
                 </div>
-                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
                 <h3 class="text-2xl font-bold text-white">CONTENIDO E IMPACTO VISUAL</h3>
                 <p class="text-on-surface-variant text-sm">
-                   Producimos contenido gráfico, fotográfico y audiovisual que capta la atención, transmite emociones 
-                   y convierte ideas en experiencias visuales memorables.
+                    Producimos contenido gráfico, fotográfico y audiovisual que capta la atención, transmite emociones y
+                    convierte ideas en experiencias visuales memorables.
                 </p>
             </div>
 
-            <!-- Proyecto 4: Ingeniería de Datos y Optimización -->
+            <!-- Proyecto 4 -->
             <div class="bento-card space-y-4">
                 <div class="rounded-2xl overflow-hidden aspect-video border border-white/10">
-                    <img src="IMG/crecimiento.webp" alt="Marketing y E-commerce NEXON" class="w-full h-full object-cover">
+                    <img src="IMG/crecimiento.webp" alt="Proyección y Crecimiento Digital NEXON"
                         class="w-full h-full object-cover" onerror="this.style.display='none'">
                 </div>
-                <span class="text-xs uppercase tracking-wider text-primary font-bold"></span>
                 <h3 class="text-2xl font-bold text-white">PROYECCIÓN Y CRECIMIENTO DIGITAL</h3>
                 <p class="text-on-surface-variant text-sm">
-                    Impulsamos la presencia digital de nuestros clientes mediante estrategias creativas que 
-                    fortalecen su posicionamiento, visibilidad y relación con sus consumidores.
+                    Impulsamos la presencia digital de nuestros clientes mediante estrategias creativas que fortalecen su
+                    posicionamiento, visibilidad y relación con sus consumidores.
                 </p>
             </div>
         </section>
@@ -177,6 +171,19 @@ window.location.href = 'usuarios.html';
         </div>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const usuarioGuardado = localStorage.getItem('usuarioSesion');
+            const btnSesion = document.getElementById('btnSesionNav');
+
+            if (usuarioGuardado && btnSesion) {
+                btnSesion.innerText = "MI PANEL";
+                btnSesion.href = "usuarios.html";
+                btnSesion.classList.remove('bg-primary');
+                btnSesion.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            }
+        });
+    </script>
 </body>
 
 </html>

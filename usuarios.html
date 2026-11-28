@@ -60,14 +60,14 @@
     </style>
 </head>
 
-<body class="text-on-surface min-h-screen bg-background">
+<body class="text-on-surface min-h-screen bg-background flex flex-col justify-between">
 
     <!-- Encabezado con perfil de usuario autenticado -->
     <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-24">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
             <!-- Logo -->
             <a href="usuarios.html" class="flex items-center gap-3">
-                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
+                <img src="IMG/logo.png" alt="Logo NEXON" class="h-10 w-auto" onerror="this.style.display='none'">
                 <span class="text-2xl font-bold text-primary">NEXON</span>
             </a>
 
@@ -83,18 +83,14 @@
 
             <!-- Área de Avatar e Información del Usuario -->
             <div class="flex items-center gap-3 bg-white/5 border border-white/10 px-4 py-2 rounded-2xl">
-                <!-- Avatar local -->
                 <img src="IMG/avatar.png" alt="Avatar Usuario"
                     class="w-10 h-10 rounded-full object-cover border border-primary/50"
-                    onerror="this.src='https://via.placeholder.com/40';">
+                    onerror="this.style.display='none'">
                 <div class="flex flex-col text-right">
-                    <!-- Correo dinámico -->
-                    <span id="userCorreo" class="text-sm font-bold text-white">Cargando...</span>
-                    <!-- Fecha y hora de ingreso -->
-                    <span id="userFecha" class="text-[11px] text-on-surface-variant">Ingreso: --/--/----</span>
+                    <span id="userCorreo" class="text-sm font-bold text-white">Usuario NEXON</span>
+                    <span id="userFecha" class="text-[11px] text-on-surface-variant">Sesión activa</span>
                 </div>
-                <!-- Botón de Cerrar Sesión -->
-                <button onclick="cerrarSesion()"
+                <button type="button" onclick="cerrarSesion()"
                     class="ml-2 text-on-surface-variant hover:text-red-400 transition-colors" title="Cerrar Sesión">
                     <span class="material-symbols-outlined text-xl">logout</span>
                 </button>
@@ -103,18 +99,20 @@
     </header>
 
     <!-- Contenido Principal -->
-    <main class="pt-32 pb-20">
-        <!-- Banner de Bienvenida -->
-        <section class="mt-8 bg-black/40 border border-white/10 rounded-2xl p-6">
-    <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-bold text-white">Mensajes recibidos desde Contacto</h2>
-        <button type="button" onclick="borrarMensajes()"
-            class="text-xs bg-red-600/80 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg">
-            Limpiar mensajes
-        </button>
-    </div>
-    <div id="listaMensajes" class="space-y-3 text-sm text-on-surface-variant"></div>
-</section>
+    <main class="pt-36 pb-20 flex-grow">
+        <!-- Mensajes recibidos desde Contacto -->
+        <section class="max-w-7xl mx-auto px-6 mb-12">
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-white">Mensajes recibidos desde Contacto</h2>
+                    <button type="button" onclick="borrarMensajes()"
+                        class="text-xs bg-red-600/80 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg transition-colors">
+                        Limpiar mensajes
+                    </button>
+                </div>
+                <div id="listaMensajes" class="space-y-3 text-sm text-on-surface-variant"></div>
+            </div>
+        </section>
 
         <!-- Sección Principal Replica Hero -->
         <section class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -132,7 +130,7 @@
                 <div
                     class="rounded-3xl overflow-hidden aspect-square border-8 border-white/5 backdrop-blur-sm shadow-2xl">
                     <img alt="Estrategia Digital" class="w-full h-full object-cover" src="IMG/hero-strategy.jpg"
-                        onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80';">
+                        onerror="this.style.display='none'">
                 </div>
             </div>
         </section>
@@ -145,37 +143,64 @@
         </div>
     </footer>
 
-    <!-- Lógica JavaScript para sesión -->
+    <!-- Lógica JavaScript para sesión y mensajes -->
     <script>
-    function cargarMensajes() {
-        const contenedor = document.getElementById('listaMensajes');
-        if (!contenedor) return;
+        function cargarDatosSesion() {
+            const correo = localStorage.getItem('usuarioSesion');
+            const nombre = localStorage.getItem('nombreSesion');
+            const fecha = localStorage.getItem('fechaIngreso');
 
-        const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+            const elCorreo = document.getElementById('userCorreo');
+            const elFecha = document.getElementById('userFecha');
 
-        if (mensajes.length === 0) {
-            contenedor.innerHTML = '<p class="text-on-surface-variant">No hay mensajes guardados todavía.</p>';
-            return;
+            if (correo) {
+                if (elCorreo) elCorreo.innerText = nombre ? `${nombre} (${correo})` : correo;
+                if (elFecha) elFecha.innerText = fecha ? `Ingreso: ${fecha}` : 'Sesión activa';
+            } else {
+                if (elCorreo) elCorreo.innerText = 'Invitado NEXON';
+                if (elFecha) elFecha.innerText = 'Sin sesión iniciada';
+            }
         }
 
-        contenedor.innerHTML = mensajes.map(m => `
-            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
-                <div class="flex justify-between text-xs text-primary font-semibold mb-1">
-                    <span>${m.nombre} — ${m.correo}</span>
-                    <span>${m.fecha}</span>
+        function cerrarSesion() {
+            localStorage.removeItem('usuarioSesion');
+            localStorage.removeItem('nombreSesion');
+            localStorage.removeItem('fechaIngreso');
+            window.location.href = 'index.html';
+        }
+
+        function cargarMensajes() {
+            const contenedor = document.getElementById('listaMensajes');
+            if (!contenedor) return;
+
+            const mensajes = JSON.parse(localStorage.getItem('mensajesContacto')) || [];
+
+            if (mensajes.length === 0) {
+                contenedor.innerHTML = '<p class="text-on-surface-variant">No hay mensajes guardados todavía.</p>';
+                return;
+            }
+
+            contenedor.innerHTML = mensajes.map(m => `
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                    <div class="flex justify-between text-xs text-primary font-semibold mb-1">
+                        <span>${m.nombre} — ${m.correo}</span>
+                        <span>${m.fecha}</span>
+                    </div>
+                    <p class="text-white">${m.mensaje}</p>
                 </div>
-                <p class="text-white">${m.mensaje}</p>
-            </div>
-        `).join('');
-    }
+            `).join('');
+        }
 
-    function borrarMensajes() {
-        localStorage.removeItem('mensajesContacto');
-        cargarMensajes();
-    }
+        function borrarMensajes() {
+            localStorage.removeItem('mensajesContacto');
+            cargarMensajes();
+        }
 
-    document.addEventListener('DOMContentLoaded', cargarMensajes);
-</script>
+        document.addEventListener('DOMContentLoaded', function () {
+            cargarDatosSesion();
+            cargarMensajes();
+        });
+    </script>
 </body>
 
 </html>

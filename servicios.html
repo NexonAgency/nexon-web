@@ -33,9 +33,6 @@
                 }
             }
         }
-        localStorage.setItem('usuarioSesion', correoIngresado);
-localStorage.setItem('fechaIngreso', new Date().toLocaleString());
-window.location.href = 'usuarios.html';
     </script>
     <!-- Estilos CSS integrados -->
     <style>
@@ -69,14 +66,14 @@ window.location.href = 'usuarios.html';
     </style>
 </head>
 
-<body class="text-on-surface min-h-screen bg-background">
+<body class="text-on-surface min-h-screen bg-background flex flex-col justify-between">
 
     <!-- Encabezado y Navegación -->
     <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
             <!-- Logo con ruta local -->
             <a href="index.html" class="flex items-center gap-3">
-                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
+                <img src="IMG/logo.png" alt="Logo NEXON" class="h-10 w-auto" onerror="this.style.display='none'">
                 <span class="text-2xl font-bold text-primary">NEXON</span>
             </a>
 
@@ -90,7 +87,8 @@ window.location.href = 'usuarios.html';
             </nav>
 
             <!-- Botón de Inicio de Sesión -->
-            <a class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+            <a id="btnSesionNav"
+                class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
                 href="ingreso.html">
                 INICIO DE SESIÓN
             </a>
@@ -98,7 +96,7 @@ window.location.href = 'usuarios.html';
     </header>
 
     <!-- Contenido Principal: Servicios -->
-    <main class="pt-32 pb-20">
+    <main class="pt-32 pb-20 flex-grow">
         <!-- Encabezado de la Sección -->
         <section class="max-w-7xl mx-auto px-6 text-center mb-16">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -120,7 +118,8 @@ window.location.href = 'usuarios.html';
                     </div>
                     <h3 class="text-2xl font-bold text-white mb-3">Branding</h3>
                     <p class="text-on-surface-variant text-sm leading-relaxed">
-                    Creación de identidades visuales, logos y recursos gráficos para construir marcas auténticas, profesionales y diferenciadas.
+                        Creación de identidades visuales, logos y recursos gráficos para construir marcas auténticas,
+                        profesionales y diferenciadas.
                     </p>
                 </div>
                 <a href="contacto.html"
@@ -137,7 +136,8 @@ window.location.href = 'usuarios.html';
                     </div>
                     <h3 class="text-2xl font-bold text-white mb-3">PRODUCCIÓN AUDIOVISUAL</h3>
                     <p class="text-on-surface-variant text-sm leading-relaxed">
-                     Producción de fotografía, video y contenido creativo que comunica ideas, genera impacto visual y conecta con las audiencias.
+                        Producción de fotografía, video y contenido creativo que comunica ideas, genera impacto visual y
+                        conecta con las audiencias.
                     </p>
                 </div>
                 <a href="contacto.html"
@@ -154,8 +154,8 @@ window.location.href = 'usuarios.html';
                     </div>
                     <h3 class="text-2xl font-bold text-white mb-3">GESTIÓN DE MARCA Y PUBLICIDAD</h3>
                     <p class="text-on-surface-variant text-sm leading-relaxed">
-                    Desarrollo de estrategias de marca y campañas publicitarias para mejorar la visibilidad, comunicación y posicionamiento de nuestros clientes.
-
+                        Desarrollo de estrategias de marca y campañas publicitarias para mejorar la visibilidad,
+                        comunicación y posicionamiento de nuestros clientes.
                     </p>
                 </div>
                 <a href="contacto.html"
@@ -173,6 +173,19 @@ window.location.href = 'usuarios.html';
         </div>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const usuarioGuardado = localStorage.getItem('usuarioSesion');
+            const btnSesion = document.getElementById('btnSesionNav');
+
+            if (usuarioGuardado && btnSesion) {
+                btnSesion.innerText = "MI PANEL";
+                btnSesion.href = "usuarios.html";
+                btnSesion.classList.remove('bg-primary');
+                btnSesion.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            }
+        });
+    </script>
 </body>
 
 </html>

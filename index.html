@@ -45,8 +45,8 @@
     <header class="fixed top-0 w-full z-50 bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg h-20">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center h-full">
             <a href="index.html" class="flex items-center gap-3">
-                <img src="IMG/logo.png" alt="Logo AD-Agency" class="h-10 w-auto" onerror="this.style.display='none'">
-                <span class="text-2xl font-bold text-primary">NEXON
+                <img src="IMG/logo.png" alt="Logo NEXON" class="h-10 w-auto" onerror="this.style.display='none'">
+                <span class="text-2xl font-bold text-primary">NEXON</span>
             </a>
             <nav class="hidden md:flex items-center gap-8">
                 <a class="text-primary font-bold border-b-2 border-primary pb-1" href="index.html">Inicio</a>
@@ -56,7 +56,8 @@
                     href="portafolio.html">Portafolio</a>
                 <a class="text-on-surface-variant hover:text-white transition-colors" href="contacto.html">Contacto</a>
             </nav>
-            <a class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
+            <a id="btnSesionNav"
+                class="bg-primary text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/30"
                 href="ingreso.html">
                 INICIO DE SESIÓN
             </a>
@@ -106,22 +107,19 @@
             2026 NEXON. Todos los derechos reservados.
         </div>
     </footer>
+
     <script>
-        localStorage.setItem('usuarioSesion', correoIngresado);
-localStorage.setItem('fechaIngreso', new Date().toLocaleString());
-window.location.href = 'usuarios.html';
         document.addEventListener('DOMContentLoaded', function () {
-            // Obtener el usuario guardado en la sesión
-            const usuarioGuardado = sessionStorage.getItem('usuarioSesion');
+            const usuarioGuardado = localStorage.getItem('usuarioSesion');
             const btnSesion = document.getElementById('btnSesionNav');
 
             if (usuarioGuardado && btnSesion) {
-                // Si hay sesión activa, cambiar el botón a Mi Panel / Usuario
                 btnSesion.innerText = "MI PANEL";
                 btnSesion.href = "usuarios.html";
                 btnSesion.classList.remove('bg-primary');
-                btnSesion.classList.add('bg-emerald-600', 'hover:bg-emerald-500'); // Cambia a verde para indicar sesión activa
- }});
+                btnSesion.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            }
+        });
     </script>
 </body>
 
